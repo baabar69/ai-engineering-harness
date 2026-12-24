@@ -9,7 +9,7 @@ AI Engineering Harness gives AI coding agents what a good team gives a new engin
 npx github:baabar69/ai-engineering-harness init
 ```
 
-You need Node 22 or newer and git. There is no account, no API key and no dependency. Everything it adds is a plain file that you can read, change and delete.
+It runs on Linux, macOS and Windows, and needs Node 22 or newer and git. There is no account, no API key and no dependency. Everything it adds is a plain file that you can read, change and delete.
 
 - [What you get](#what-you-get)
 - [Install it](#install-it)
