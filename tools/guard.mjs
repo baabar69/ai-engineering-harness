@@ -122,6 +122,17 @@ function matches(path, glob) {
   return new RegExp(`(^|/)${source}$`).test(path);
 }
 
+// ---------------------------------------------------------------- paths
+
+// With forward slashes and a capital drive letter. Git Bash on Windows writes C:\Users\x as /c/Users/x.
+function tidy(path) {
+  if (process.platform !== 'win32') return path;
+  return path.replace(/\\/g, '/').replace(/^\/([a-z])(?=\/|$)/i, '$1:').replace(/^[a-z]:/, (drive) => drive.toUpperCase());
+}
+
+const home = () => tidy(homedir());
+const absolute = (from, path) => tidy(resolve(from, tidy(path)));
+
 // ---------------------------------------------------------------- which files hold secrets
 
 const EXAMPLE = /\.(example|sample|template|tmpl|dist|defaults?|schema)$/i;
@@ -129,15 +140,14 @@ const KEY_FILE = /^(id_(rsa|dsa|ecdsa|ed25519)(_sk)?|\.netrc|_netrc|\.pgpass|\.g
 const IN_HOME = /^(\.aws\/credentials|\.npmrc|\.pypirc|\.docker\/config\.json|\.kube\/config|\.config\/gh\/hosts\.yml|\.config\/gcloud\/.+|\.azure\/.+|\.gnupg\/.+|\.ssh\/(?!config$|known_hosts|authorized_keys|.+\.pub$).+)$/;
 
 export function isSecretPath(value) {
-  const path = String(value).replace(/^file:\/\//, '');
+  const path = tidy(String(value).replace(/^file:\/\//, ''));
   if (/^[a-z][a-z0-9+.-]*:\/\//i.test(path)) return false; // a web address, not a file
   const name = path.split('/').pop();
   if (!name || settings.allow.some((glob) => matches(path, glob))) return false;
   if (/^\.env(rc)?$/i.test(name)) return true;
   if (/^\.env[.*?[{]/i.test(name)) return !EXAMPLE.test(name);
   if (KEY_FILE.test(name)) return true;
-  const home = homedir().replace(/\\/g, '/');
-  const inHome = path.startsWith(`${home}/`) ? path.slice(home.length + 1) : path.match(/^(?:~|\$\{?HOME\}?)\/(.+)$/)?.[1];
+  const inHome = path.startsWith(`${home()}/`) ? path.slice(home().length + 1) : path.match(/^(?:~|\$\{?HOME\}?)\/(.+)$/)?.[1];
   return inHome ? IN_HOME.test(inHome) : false;
 }
 
@@ -265,7 +275,9 @@ export function readShell(source, depth = 0) {
     } else if (c === '"') {
       add('');
       for (i += 1; i < source.length && source[i] !== '"'; i += 1) {
-        if (isSpecial(i)) i = special(i);
+        // Inside double quotes a backslash is only special before one of these.
+        if (source[i] === '\\' && !/[$`"\\\n]/.test(source[i + 1] ?? '')) add('\\');
+        else if (isSpecial(i)) i = special(i);
         else add(source[i]);
       }
     } else if (isSpecial(i) || two === '<(' || two === '>(') i = special(i);
@@ -426,10 +438,10 @@ const FAR_AWAY = /^([A-Za-z]:)?\/((bin|boot|dev|etc|home|lib|opt|private|proc|ro
 function deletes(target, live, cwd, project) {
   if (/^\$\{?(?!HOME\b)\w+\}?\/\*?$/.test(live)) return `"${target}", which is the root folder if that variable is empty`;
   if (/^\$/.test(live) && !/^\$\{?HOME\b/.test(live)) return undefined;
-  const plain = target.replace(/(^|\/)\.?\*$/, '$1').replace(/^(~|\$\{?HOME\}?)(?=\/|$)/, homedir().replace(/\\/g, '/'));
-  const full = resolve(cwd, plain || '.').replace(/\\/g, '/');
-  if (FAR_AWAY.test(full) || full === homedir().replace(/\\/g, '/')) return 'far';
-  const root = resolve(project).replace(/\\/g, '/');
+  const plain = target.replace(/(^|\/)\.?\*$/, '$1').replace(/^(~|\$\{?HOME\}?)(?=\/|$)/, home());
+  const full = absolute(cwd, plain || '.');
+  if (FAR_AWAY.test(full) || full === home()) return 'far';
+  const root = absolute(project, '.');
   if (full === root) return 'everything in this project';
   if (root.startsWith(`${full}/`)) return `"${target}", a folder that contains this project`;
   if (full.endsWith('/.git')) return `"${target}", the whole git history`;
@@ -440,7 +452,7 @@ function checkGit(command, at, hit) {
   let { args } = command;
   let cwd = at.cwd;
   while (args[0]?.startsWith('-')) {
-    if (args[0] === '-C') cwd = resolve(cwd, args[1] ?? '.');
+    if (args[0] === '-C') cwd = absolute(cwd, args[1] ?? '.');
     args = args.slice(['-C', '-c', '--git-dir', '--work-tree'].includes(args[0]) ? 2 : 1);
   }
   const [sub, ...rest] = args;
@@ -487,7 +499,7 @@ function checkShell(text, at, hit, depth = 0) {
     const secret = files.map(secretIn).find(Boolean);
     const full = [name, ...args].join(' ');
 
-    if (name === 'cd' && args[0] && !args[0].startsWith('$')) at.cwd = resolve(at.cwd, args[0].replace(/^~(?=\/|$)/, homedir()));
+    if (name === 'cd' && args[0] && !args[0].startsWith('$')) at.cwd = absolute(at.cwd, args[0].replace(/^~(?=\/|$)/, home()));
 
     // Secrets
     for (const file of command.reads.filter(isSecretPath)) hit('secret-read', file);

@@ -7,6 +7,10 @@ import { after, before, describe, test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { RULES, answer, check, isSecretPath, keyShape, readShell } from '../tools/guard.mjs';
 
+// The ways a shell command can write a folder. Git Bash on Windows has three.
+const inBash = (path) => (process.platform === 'win32' ? [path.replace(/\\/g, '/'), path.replace(/\\/g, '/').replace(/^(\w):/, (_, drive) => `/${drive.toLowerCase()}`), `"${path}"`] : [path]);
+const [HOME_FOLDER] = inBash(homedir());
+
 const GUARD = fileURLToPath(new URL('../tools/guard.mjs', import.meta.url));
 // Built from pieces, so that no secret scanner mistakes this file for a leak.
 const FAKE_KEY = `ghp_${'a1B2'.repeat(9)}`;
@@ -45,11 +49,11 @@ const STOPS = {
     'cd app && cat .env', 'ls; cat .env', 'sudo cat .env', 'env A=1 cat .env', 'time cat .env', 'cat < .env', 'while read l; do echo $l; done < .env', 'echo "$(cat .env)"', 'echo `cat .env`',
     'bash -c "cat .env"', 'sh -lc \'cat .env\'', 'eval "cat .env"', 'bash <<EOF\ncat .env\nEOF', 'if true; then cat .env; fi', 'find . -name ".env" -exec cat {} \\;', 'find . -name .env | xargs cat',
     'python3 -c "print(open(\'.env\').read())"', 'python3 - <<\'EOF\'\nprint(open(".env").read())\nEOF', 'node -e "console.log(require(\'fs\').readFileSync(\'.env\', \'utf8\'))"',
-    'git show HEAD:.env', 'git diff .env', 'git log -p -- .env', 'cat ~/.aws/credentials', 'cat $HOME/.npmrc', 'cat ~/.ssh/id_ed25519', `cat ${homedir()}/.netrc`, 'cat certs/server.key', 'openssl rsa -in key.pem', 'cat terraform.tfstate',
+    'git show HEAD:.env', 'git diff .env', 'git log -p -- .env', 'cat ~/.aws/credentials', 'cat $HOME/.npmrc', 'cat ~/.ssh/id_ed25519', `cat ${HOME_FOLDER}/.netrc`, 'cat certs/server.key', 'openssl rsa -in key.pem', 'cat terraform.tfstate',
   ],
   'secret-write': ['echo KEY=1 >> .env', 'cp .env.example .env', 'sed -i "" "s/a/b/" .env', 'echo x | tee .env', 'git add .env', 'git add -f config/.env.production', 'ln -s ../.env .env'],
   'secret-print': ['env', 'printenv', 'env | grep NODE', 'export -p', 'printenv API_KEY', 'echo $GITHUB_TOKEN', 'echo "key: ${STRIPE_SECRET_KEY}"', 'printf "%s" "$DB_PASSWORD"', 'gh auth token', 'heroku config', 'docker compose config'],
-  'disk-wipe': ['rm -rf /', 'rm -rf /*', 'rm -rf ~', 'rm -rf ~/', 'rm -rf $HOME', 'rm -rf "${HOME}"/*', 'sudo rm -rf /usr', 'rm -r -f /etc', 'rm --recursive --force /var', `rm -rf ${homedir()}`, 'cd ~ && rm -rf *', 'cd / && rm -rf .', 'dd if=/dev/zero of=/dev/disk2', 'mkfs.ext4 /dev/sda1', 'diskutil eraseDisk JHFS+ X disk2'],
+  'disk-wipe': ['rm -rf /', 'rm -rf /*', 'rm -rf ~', 'rm -rf ~/', 'rm -rf $HOME', 'rm -rf "${HOME}"/*', 'sudo rm -rf /usr', 'rm -r -f /etc', 'rm --recursive --force /var', `rm -rf ${HOME_FOLDER}`, 'cd ~ && rm -rf *', 'cd / && rm -rf .', 'dd if=/dev/zero of=/dev/disk2', 'mkfs.ext4 /dev/sda1', 'diskutil eraseDisk JHFS+ X disk2'],
   'folder-delete': ['rm -rf .', 'rm -rf ./*', 'rm -rf *', 'rm -rf ..', 'rm -rf .git', 'rm -rf "$BUILD_DIR"/*', 'rm -rf $OUT/', 'find / -name "*.log" -delete'],
   'history-rewrite': ['git push --force', 'git push -f origin main', 'git push origin +main', 'git push -uf origin x', 'git push origin --delete old', 'git push origin :old', 'git filter-branch --all', 'git -C sub push --force'],
   'skipped-checks': ['git commit --no-verify -m x', 'git commit -nm x', 'git commit -an -m x', 'git push --no-verify'],
@@ -103,8 +107,19 @@ describe('uncommitted work', () => {
     test(`allows "${command}"`, () => assert.equal(rules(bash(command, dirty)), ''));
   }
   test('follows cd and -C', () => {
-    assert.equal(rules(bash(`cd ${dirty} && git reset --hard`)), 'lost-work');
-    assert.equal(rules(bash(`git -C ${dirty} reset --hard`)), 'lost-work');
+    for (const folder of inBash(dirty)) {
+      assert.equal(rules(bash(`cd ${folder} && git reset --hard`)), 'lost-work', folder);
+      assert.equal(rules(bash(`git -C ${folder} reset --hard`)), 'lost-work', folder);
+    }
+  });
+  test('keeps a backslash inside double quotes, as a shell does', () => {
+    assert.deepEqual(readShell('cat "C:\\Users\\x" "a\\$b" c\\ d')[0].words, ['cat', 'C:\\Users\\x', 'a$b', 'c d']);
+  });
+  test('knows the home folder however it is written', () => {
+    for (const folder of inBash(homedir())) {
+      assert.equal(rules(bash(`rm -rf ${folder}`)), 'disk-wipe', folder);
+      assert.equal(rules(bash(`cat ${folder}/.aws/credentials`)), 'secret-read', folder);
+    }
   });
 });
 
