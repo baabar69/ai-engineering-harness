@@ -1,0 +1,29 @@
+name: The guard got it wrong
+description: It stopped something harmless, or let something harmful through
+labels: [guard]
+body:
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What did it do?
+      options:
+        - It stopped, or asked about, something harmless
+        - It let something harmful through
+    validations:
+      required: true
+  - type: textarea
+    id: command
+    attributes:
+      label: The exact command or file path
+      description: Replace real keys, names and addresses with made-up ones.
+      render: shell
+    validations:
+      required: true
+  - type: textarea
+    id: message
+    attributes:
+      label: What the guard said, if it said something
+  - type: input
+    id: version
+    attributes:
+      label: Version of the harness (--version), and which agent you use

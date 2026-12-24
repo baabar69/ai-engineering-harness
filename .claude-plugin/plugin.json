@@ -1,0 +1,19 @@
+{
+  "name": "engineering-harness",
+  "version": "0.1.0",
+  "description": "Ten engineering skills, two independent reviewers and a guard that stops risky commands before they run.",
+  "author": {
+    "name": "baabar69",
+    "url": "https://github.com/baabar69"
+  },
+  "homepage": "https://github.com/baabar69/ai-engineering-harness",
+  "repository": "https://github.com/baabar69/ai-engineering-harness",
+  "license": "MIT",
+  "keywords": [
+    "engineering",
+    "skills",
+    "guardrails",
+    "code-review",
+    "knowledge-base"
+  ]
+}

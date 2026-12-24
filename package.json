@@ -1,0 +1,52 @@
+{
+  "name": "ai-engineering-harness",
+  "version": "0.1.0",
+  "description": "Engineering harness for AI coding agents: skills, guardrails and a knowledge base that knows when it is out of date. One command adds it to any repository. Works with Claude Code, Codex, GitHub Copilot and other agents that read AGENTS.md.",
+  "keywords": [
+    "ai-agents",
+    "ai-coding-agent",
+    "coding-agents",
+    "claude-code",
+    "codex",
+    "github-copilot",
+    "agents-md",
+    "agent-skills",
+    "claude-code-skills",
+    "claude-code-hooks",
+    "claude-code-plugin",
+    "engineering-harness",
+    "harness-engineering",
+    "context-engineering",
+    "guardrails",
+    "knowledge-base",
+    "code-review",
+    "developer-tools",
+    "tdd",
+    "nodejs"
+  ],
+  "homepage": "https://github.com/baabar69/ai-engineering-harness#readme",
+  "bugs": "https://github.com/baabar69/ai-engineering-harness/issues",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/baabar69/ai-engineering-harness.git"
+  },
+  "license": "MIT",
+  "author": "baabar69 (https://github.com/baabar69)",
+  "type": "module",
+  "bin": {
+    "ai-engineering-harness": "bin/cli.mjs"
+  },
+  "files": [
+    "bin",
+    "lib",
+    "tools",
+    "skills",
+    "agents"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test"
+  }
+}

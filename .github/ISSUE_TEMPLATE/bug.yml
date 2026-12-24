@@ -1,0 +1,28 @@
+name: Something is broken
+description: The harness does not do what its documentation says
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+      description: Include the command you ran and all of its output. Take out anything private.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How can someone else make it happen?
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: Versions
+      description: Of the harness (--version), Node (node --version) and your operating system
+    validations:
+      required: true
+  - type: input
+    id: agent
+    attributes:
+      label: Which AI coding agent do you use?

@@ -1,0 +1,15 @@
+{
+  "name": "ai-engineering-harness",
+  "description": "Engineering skills, reviewers and guardrails for AI coding agents.",
+  "owner": {
+    "name": "baabar69",
+    "url": "https://github.com/baabar69"
+  },
+  "plugins": [
+    {
+      "name": "engineering-harness",
+      "source": "./",
+      "description": "Ten engineering skills, two independent reviewers and a guard that stops risky commands before they run."
+    }
+  ]
+}

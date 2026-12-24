@@ -1,0 +1,25 @@
+# AI Engineering Harness
+
+> Adds engineering skills, a guard and an optional knowledge base for AI coding agents to any git repository. Works with Claude Code, Codex, GitHub Copilot, Cursor and other agents that read AGENTS.md. Needs Node 22 or newer and git. No dependencies, MIT license.
+
+Add it to a repository with `npx github:baabar69/ai-engineering-harness init`. Set up a knowledge base with `npx github:baabar69/ai-engineering-harness kb`.
+
+## Guides
+
+- [README](https://github.com/baabar69/ai-engineering-harness/blob/main/README.md): what it adds, how to install it, and all commands
+- [Guardrails for Claude Code and Codex](https://github.com/baabar69/ai-engineering-harness/blob/main/docs/guardrails.md): what the guard stops, its settings and its limits
+- [Knowledge base](https://github.com/baabar69/ai-engineering-harness/blob/main/docs/knowledge-base.md): how to set one up, and how it knows that a page is out of date
+- [Agents](https://github.com/baabar69/ai-engineering-harness/blob/main/docs/agents.md): which files each AI coding agent reads
+
+## Skills
+
+- [plan-change](https://github.com/baabar69/ai-engineering-harness/blob/main/skills/plan-change/SKILL.md): Turn a request into a short plan, with checks that prove when it is done
+- [build-change](https://github.com/baabar69/ai-engineering-harness/blob/main/skills/build-change/SKILL.md): Write the code in small steps, each proven by a test that failed first
+- [fix-bug](https://github.com/baabar69/ai-engineering-harness/blob/main/skills/fix-bug/SKILL.md): Find the real cause, prove it, and fix it there
+- [refactor-safely](https://github.com/baabar69/ai-engineering-harness/blob/main/skills/refactor-safely/SKILL.md): Restructure code without changing what it does
+- [migrate-safely](https://github.com/baabar69/ai-engineering-harness/blob/main/skills/migrate-safely/SKILL.md): Change a database, an API or a format in use, without downtime or lost data
+- [upgrade-dependency](https://github.com/baabar69/ai-engineering-harness/blob/main/skills/upgrade-dependency/SKILL.md): Add a library, or move to a new version, without surprises
+- [speed-up](https://github.com/baabar69/ai-engineering-harness/blob/main/skills/speed-up/SKILL.md): Make something faster or cheaper, by measuring first
+- [review-change](https://github.com/baabar69/ai-engineering-harness/blob/main/skills/review-change/SKILL.md): Review a change with fresh eyes, and proof for every finding
+- [ship-change](https://github.com/baabar69/ai-engineering-harness/blob/main/skills/ship-change/SKILL.md): Get finished work to a clean commit and a pull request that is easy to review
+- [knowledge-base](https://github.com/baabar69/ai-engineering-harness/blob/main/skills/knowledge-base/SKILL.md): Fill in and look after the knowledge base
