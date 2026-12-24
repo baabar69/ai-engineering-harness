@@ -1,0 +1,42 @@
+# The website, https://baabar69.github.io/ai-engineering-harness/, is built from the same Markdown files.
+
+title: AI Engineering Harness
+tagline: Skills and guardrails for AI agents
+description: "Give AI coding agents engineering skills, guardrails and a knowledge base that knows when it is out of date. One command adds them to any repository. Works with Claude Code, Codex, Copilot and Cursor."
+url: https://baabar69.github.io
+baseurl: /ai-engineering-harness
+lang: en
+
+plugins:
+  - jekyll-optional-front-matter
+  - jekyll-readme-index
+  - jekyll-relative-links
+  - jekyll-seo-tag
+  - jekyll-sitemap
+  - jekyll-titles-from-headings
+
+defaults:
+  - scope:
+      path: ""
+    values:
+      layout: default
+      image:
+        path: /assets/social-preview.png
+        width: 1280
+        height: 640
+        alt: "AI Engineering Harness: skills, guardrails and a knowledge base for AI coding agents"
+  - scope:
+      path: docs/guardrails.md
+    values:
+      description: "What the guard stops before Claude Code or Codex runs it, such as reading .env files, force pushes and DROP TABLE, how to change it, and what it cannot see."
+  - scope:
+      path: docs/knowledge-base.md
+    values:
+      description: "Set up a knowledge base for AI coding agents in your repository. Each page names the files it describes, so one command lists the pages that are out of date."
+  - scope:
+      path: docs/agents.md
+    values:
+      description: "What Claude Code, Codex, GitHub Copilot, Cursor, Antigravity and Gemini CLI read: AGENTS.md, skills, subagents and hooks, with links to their documentation."
+
+# Only the README, the guides and the skills become pages.
+exclude: [AGENTS.md, CHANGELOG.md, CLAUDE.md, CODE_OF_CONDUCT.md, CONTRIBUTING.md, SECURITY.md, agents, bin, hooks, lib, package.json, test, tools]

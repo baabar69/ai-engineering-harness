@@ -1,0 +1,25 @@
+name: Tell search engines
+
+# After the website has been published, this sends its addresses to IndexNow, which passes them on
+# to Bing and other search engines. The key is public: it only proves that the site is ours.
+on:
+  workflow_run:
+    workflows: [pages-build-deployment]
+    types: [completed]
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  indexnow:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      SITE: https://baabar69.github.io/ai-engineering-harness
+      KEY: 62be6406853757dce6a4183a592e59c2
+    steps:
+      - run: |
+          curl -fsS --retry 5 --retry-all-errors "$SITE/sitemap.xml" | grep -oE '<loc>[^<]+' | sed 's/<loc>//' | tee urls.txt
+          jq -Rn --arg key "$KEY" --arg place "$SITE/$KEY.txt" '{host: "baabar69.github.io", key: $key, keyLocation: $place, urlList: [inputs]}' urls.txt |
+            curl -sS --fail-with-body -X POST -H 'Content-Type: application/json' -d @- -w 'IndexNow answered %{http_code}\n' https://api.indexnow.org/indexnow

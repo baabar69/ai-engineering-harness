@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{% seo %}
+<link rel="icon" type="image/png" href="{{ '/assets/icon.png' | relative_url }}">
+{% if page.url == '/' %}<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"AI Engineering Harness","description":{{ site.description | jsonify }},"codeRepository":"https://github.com/baabar69/ai-engineering-harness","programmingLanguage":"JavaScript","runtimePlatform":"Node.js","license":"https://opensource.org/license/mit","author":{"@type":"Person","name":"baabar69","url":"https://github.com/baabar69"}}</script>{% endif %}
+<style>
+:root{--paper:#fbf8f1;--ink:#1f1c18;--soft:#5b5349;--line:#e2d9c8;--link:#a8380a;--code:#f1eadc}
+@media (prefers-color-scheme:dark){:root{--paper:#181512;--ink:#ece5d8;--soft:#b3a896;--line:#393229;--link:#ff9d70;--code:#2a241e}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
+header{position:relative;background:#e9551b;padding:24px 0}
+header::before,header::after{content:"";position:absolute;left:0;right:0;height:2px;background:repeating-linear-gradient(90deg,#ffe3c4 0 12px,transparent 12px 19px)}
+header::before{top:6px}header::after{bottom:6px}
+header nav{max-width:840px;margin:auto;padding:0 20px;display:flex;flex-wrap:wrap;gap:6px 22px;align-items:baseline}
+header a{color:#1c1a17;font-weight:600;text-decoration:none}
+header a:hover{text-decoration:underline}
+header a:first-child{font-size:20px;font-weight:800;margin-right:auto}
+main{max-width:840px;margin:auto;padding:32px 20px 56px}
+h1{font-size:clamp(34px,6vw,52px);line-height:1.08;letter-spacing:-.02em;margin:.3em 0 .5em}
+h2{font-size:27px;line-height:1.2;margin:2.2em 0 .6em}
+h3{font-size:20px;line-height:1.3;margin:1.8em 0 .4em}
+a{color:var(--link)}
+li{margin:.25em 0}
+code{background:var(--code);padding:.12em .35em;border-radius:4px;font:.88em ui-monospace,Menlo,Consolas,monospace}
+pre{background:#1f1c18;color:#f4ecdd;padding:16px 18px;border-radius:8px;overflow-x:auto;line-height:1.5}
+pre code{background:none;padding:0}
+table{display:block;overflow-x:auto;border-collapse:collapse;margin:1.2em 0}
+th,td{border-bottom:1px solid var(--line);padding:9px 18px 9px 0;text-align:left;vertical-align:top}
+th{color:var(--soft);font-size:15px;white-space:nowrap}
+td:first-child code{white-space:nowrap}
+blockquote{margin:1em 0;padding:.1em 0 .1em 16px;border-left:3px solid #e9551b}
+footer{max-width:840px;margin:auto;padding:20px;border-top:1px solid var(--line);color:var(--soft);font-size:15px}
+:focus-visible{outline:3px solid var(--link);outline-offset:2px}
+@media (max-width:560px){header a:first-child{flex-basis:100%}td:first-child code{white-space:normal;overflow-wrap:anywhere}}
+</style>
+</head>
+<body>
+<header><nav aria-label="Pages">
+<a href="{{ '/' | relative_url }}">AI Engineering Harness</a>
+<a href="{{ '/docs/guardrails.html' | relative_url }}">Guardrails</a>
+<a href="{{ '/docs/knowledge-base.html' | relative_url }}">Knowledge base</a>
+<a href="{{ '/docs/agents.html' | relative_url }}">Agents</a>
+<a href="https://github.com/baabar69/ai-engineering-harness">GitHub</a>
+</nav></header>
+<main>
+{{ content }}
+</main>
+<footer>Free and open source under the <a href="https://github.com/baabar69/ai-engineering-harness/blob/main/LICENSE">MIT license</a>. Something wrong or missing? <a href="https://github.com/baabar69/ai-engineering-harness/issues/new/choose">Tell us</a>.</footer>
+</body>
+</html>

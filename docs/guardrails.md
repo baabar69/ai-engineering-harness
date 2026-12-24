@@ -107,4 +107,4 @@ It stopped something harmless, or let something harmful through? [Tell us the co
 - [All commands, and what else the harness adds](../README.md)
 - [Which agents read which files](agents.md)
 - [A knowledge base that knows when it is out of date](knowledge-base.md)
-- [Report a security problem privately](../SECURITY.md)
+- [Report a security problem privately](https://github.com/baabar69/ai-engineering-harness/blob/main/SECURITY.md)

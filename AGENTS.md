@@ -24,6 +24,7 @@ There is nothing to install or build.
 | `tools/` | The two scripts that are copied into a project |
 | `skills/`, `agents/` | What agents read. Copied into a project as they are |
 | `.claude-plugin/`, `hooks/` | The same skills, reviewers and guard as a Claude Code plugin |
+| `_config.yml`, `_layouts/` | The website, built from the README, `docs/` and `skills/` |
 
 ## Rules
 

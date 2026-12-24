@@ -1,7 +1,7 @@
 # AI Engineering Harness
 
 [![Tests](https://github.com/baabar69/ai-engineering-harness/actions/workflows/test.yml/badge.svg)](https://github.com/baabar69/ai-engineering-harness/actions/workflows/test.yml)
-[![License: MIT](https://img.shields.io/badge/license-MIT-e9551b.svg)](LICENSE)
+[![License: MIT](https://img.shields.io/badge/license-MIT-e9551b.svg)](https://github.com/baabar69/ai-engineering-harness/blob/main/LICENSE)
 
 AI Engineering Harness gives AI coding agents what a good team gives a new engineer: ways of working, limits, and a place to look things up. One command adds it to any git repository. It works with Claude Code, Codex, GitHub Copilot, Cursor and other agents that read `AGENTS.md`.
 
@@ -167,8 +167,8 @@ Run `init` again to update. Files that you have edited stay as they are. `remove
 
 ## Contributing
 
-Here is [how to contribute](CONTRIBUTING.md), [how to report a security problem](SECURITY.md) and [what has changed](CHANGELOG.md).
+Here is [how to contribute](https://github.com/baabar69/ai-engineering-harness/blob/main/CONTRIBUTING.md), [how to report a security problem](https://github.com/baabar69/ai-engineering-harness/blob/main/SECURITY.md) and [what has changed](https://github.com/baabar69/ai-engineering-harness/blob/main/CHANGELOG.md).
 
 ## License
 
-[MIT](LICENSE)
+[MIT](https://github.com/baabar69/ai-engineering-harness/blob/main/LICENSE)
